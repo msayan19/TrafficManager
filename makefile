@@ -2,21 +2,18 @@
 MCU       = atmega328p
 F_CPU     = 16000000UL
 TARGET    = firmware
-SRC       = main.cpp
-PORT      = /dev/ttyACM0
+SRC       = src/main.c
+PORT      = /dev/ttyUSB0
 BAUD      = 115200
 PROGRAMMER = arduino
 
 # Toolchain commands
-CC        = avr-g++
+CC        = avr-gcc
 OBJCOPY   = avr-objcopy
 AVRDUDE   = avrdude
 
-# Compiler flags
-CFLAGS    = -Os -DF_CPU=$(F_CPU) -mmcu=$(MCU) \
-            -I./arduino-core/cores/arduino \
-            -I./arduino-core/variants/standard \
-            -Wall -Wextra
+# Compiler flags (removed Arduino core include paths since we are using native AVR headers)
+CFLAGS    = -Os -DF_CPU=$(F_CPU) -mmcu=$(MCU) -Wall -Wextra
 
 all: $(TARGET).hex
 
