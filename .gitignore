@@ -1,2 +1,7 @@
 bin/
 ignore/
+*.hex
+*.elf
+*.out
+*.bin
+.clangd
