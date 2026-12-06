@@ -5,3 +5,4 @@ ignore/
 *.out
 *.bin
 .clangd
+compile_commands.json

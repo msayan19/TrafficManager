@@ -3,6 +3,7 @@ CompileFlags:
     - "--target=avr"
     - "-mmcu=atmega328p"
     - "-DF_CPU=16000000UL"
+    - "-I/home/user/projects/TrafficManager/include"
     - "-I/usr/lib/avr/include"
     - "-Wall"
     - "-Wextra"
