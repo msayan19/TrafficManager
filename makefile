@@ -13,7 +13,7 @@ OBJCOPY   = avr-objcopy
 AVRDUDE   = avrdude
 
 # Compiler flags (removed Arduino core include paths since we are using native AVR headers)
-CFLAGS    = -Os -DF_CPU=$(F_CPU) -mmcu=$(MCU) -Wall -Wextra
+CFLAGS    = -Os -DF_CPU=$(F_CPU) -mmcu=$(MCU) -Wall -Wextra -Iinclude
 
 all: $(TARGET).hex
 
@@ -28,5 +28,9 @@ flash: $(TARGET).hex
 
 clean:
 	rm -f $(TARGET).elf $(TARGET).hex
+
+# Build with the test flag enabled
+testbuild: CFLAGS += -DTEST_BUILD
+testbuild: all
 
 .PHONY: all flash clean
